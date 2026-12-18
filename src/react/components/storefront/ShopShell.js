@@ -503,10 +503,10 @@ export default function ShopShell({
                     imageUrl={buildFileUrl(accountUser?.avatar)}
                     email={accountUser?.email}
                     name={displayName}
-                    size={40}
+                    size={74}
                     backgroundColor={menuPalette.buttonBackground}
-                    borderColor={menuPalette.buttonText}
-                    borderWidth={0}
+                    borderColor={menuPalette.buttonText || '#FFFFFF'}
+                    borderWidth={3}
                     textColor={menuPalette.buttonText}
                     style={inlineStyle_485_22}
                     useGravatar
