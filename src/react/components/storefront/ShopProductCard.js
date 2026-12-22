@@ -2,6 +2,8 @@ import React from 'react';
 import {Image, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {useNavigation} from '@react-navigation/native';
+import ShopOutOfStockNotice from '@controleonline/ui-shop/src/react/components/storefront/ShopOutOfStockNotice';
+import {isShopProductOutOfStock, shopOutOfStockCardStyle} from '@controleonline/ui-shop/src/react/utils/shopStock';
 import ShopQuantityControl from '@controleonline/ui-shop/src/react/components/storefront/ShopQuantityControl';
 import {openShopCustomize} from '@controleonline/ui-shop/src/react/utils/shopCustomizeNavigation';
 import {rememberShopCatalogProduct} from '@controleonline/ui-shop/src/react/utils/shopCatalog';
@@ -41,6 +43,7 @@ export default function ShopProductCard({
   refreshCart = null,
 }) {
   const navigation = useNavigation();
+  const outOfStock = isShopProductOutOfStock(product);
   const theme = pickTheme(company || mainCompany);
   const imageUrl = getImageFromRelations(product?.productFiles);
   const productId = String(product?.id || '');
@@ -67,10 +70,13 @@ export default function ShopProductCard({
 
   return (
     <View
-      style={inlineStyle_25_6({
-        compact: compact,
-        theme: theme,
-      })}>
+      style={[
+        inlineStyle_25_6({
+          compact: compact,
+          theme: theme,
+        }),
+        shopOutOfStockCardStyle(outOfStock),
+      ]}>
       <TouchableOpacity
         activeOpacity={0.85}
         onPress={openProductDetails}>
@@ -141,7 +147,9 @@ export default function ShopProductCard({
           ) : null}
         </TouchableOpacity>
 
-        {requiresCustomization ? (
+        {outOfStock ? (
+          <ShopOutOfStockNotice product={product} theme={theme} />
+        ) : requiresCustomization ? (
           <TouchableOpacity
             onPress={async () => {
               await openShopCustomize({

@@ -206,6 +206,11 @@ export default function ShopQuantityControl({
   ]);
 
   const increase = useCallback(async () => {
+    // Stock rules (api-platform-products#75): no purchase for a product without stock.
+    if (product?.stock?.purchasable === false) {
+      return;
+    }
+
     let requiresCustomization = false;
     try {
       requiresCustomization = await ensureCustomizationRequired();

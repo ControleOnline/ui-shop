@@ -1,5 +1,7 @@
 import React from 'react';
 import {ActivityIndicator, Text, TouchableOpacity, View} from 'react-native';
+import ShopOutOfStockNotice from '@controleonline/ui-shop/src/react/components/storefront/ShopOutOfStockNotice';
+import {isShopProductOutOfStock, shopOutOfStockCardStyle} from '@controleonline/ui-shop/src/react/utils/shopStock';
 import ShopQuantityControl from '@controleonline/ui-shop/src/react/components/storefront/ShopQuantityControl';
 import {
   productPageLoadingActionStyle,
@@ -32,6 +34,10 @@ export default function ProductActionBlock({
         <ActivityIndicator color={theme.primary} />
       </View>
     );
+  }
+
+  if (isShopProductOutOfStock(product)) {
+    return <ShopOutOfStockNotice product={product} theme={theme} />;
   }
 
   if (requiresCustomization) {
