@@ -1,20 +1,20 @@
 {
-  "version": "1.0.21",
+  "version": "1.0.22",
   "rc": 1,
-  "branch": "rc/1.0.21-rc.1",
-  "baseMaster": "15062f896a4a1723c09526c2cc8262e5b7059aff",
-  "baseTag": "v1.0.20",
+  "branch": "rc/1.0.22-rc.1",
+  "baseMaster": "50eb5dc7639b216f43d358f358de8713346564a7",
+  "baseStaging": "f907d291af0c8db83e03a6820dc39693be735e3c",
+  "baseTag": "v1.0.21",
   "tasks": [
-    1761
+    75
   ],
-  "taskRepository": "ControleOnline/app-community",
+  "taskRepository": "ControleOnline/ui-shop",
   "frozen": true,
   "repositories": {
-    "ControleOnline/ui-shop": "65e98928df232a4df0d673d0d321cc2c45bc897f"
+    "ControleOnline/ui-shop": "a4bf157dbefae43c51f091e7ad37c6810c7079d6"
   },
-  "sources": {
-    "versão de produção v1.0.20": "f907d291af0c8db83e03a6820dc39693be735e3c",
-    "staging": "f907d291af0c8db83e03a6820dc39693be735e3c",
-    "dev": "17f6310fe852d5716ff18734452ee4e471dc3563"
+  "preserves": "produção v1.0.21",
+  "validation": {
+    "rc1": "Sobre a master (v1.0.21) + cherry-pick -x da task-75 (api-platform-products#75, PR ui-shop#41): produto sem estoque em cinza, sem compra e com Avise-me quando chegar na vitrine."
   }
 }
